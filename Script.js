@@ -20,10 +20,18 @@ class TaskManager {
         // Search
         document.getElementById('searchInput').addEventListener('input', (e) => this.filterTasks());
 
+        // Clear Search button
+        document.getElementById('clearSearchBtn').addEventListener('click', () => this.clearSearch());
+
         // Filters
         document.getElementById('priorityFilter').addEventListener('change', () => this.filterTasks());
         document.getElementById('statusFilter').addEventListener('change', () => this.filterTasks());
         document.getElementById('dateFilter').addEventListener('change', () => this.filterTasks());
+
+
+
+        // View Tasks button
+        document.getElementById('viewTasksBtn').addEventListener('click', () => this.viewTasks());
 
         // Enter key for adding task
         document.getElementById('taskInput').addEventListener('keypress', (e) => {
@@ -82,11 +90,13 @@ class TaskManager {
         taskElement.classList.add('removing');
 
         setTimeout(() => {
+            // Remove the task element from DOM
+            taskElement.remove();
+            // Remove from tasks array
             this.tasks = this.tasks.filter(t => t.id !== taskId);
             this.saveTasks();
-            this.renderTasks();
             this.updateStats();
-        }, 300);
+        }, 600); // Match the animation duration
     }
 
     filterTasks() {
@@ -164,6 +174,20 @@ class TaskManager {
 
     saveTasks() {
         localStorage.setItem('tasks', JSON.stringify(this.tasks));
+    }
+
+
+
+    clearSearch() {
+        // Clear the search input and re-filter
+        document.getElementById('searchInput').value = '';
+        this.filterTasks();
+    }
+
+    viewTasks() {
+        // Simply refresh and display all tasks
+        this.filteredTasks = [...this.tasks];
+        this.renderTasks();
     }
 }
 

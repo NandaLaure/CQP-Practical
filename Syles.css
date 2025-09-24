@@ -6,26 +6,57 @@
 
 body {
     font-family: 'Roboto', sans-serif;
-    background-color: #f5f7fa;
+    background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
     color: #333;
     line-height: 1.6;
+    position: relative;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="%23ffffff" opacity="0.1"/><circle cx="75" cy="75" r="1" fill="%23ffffff" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+    pointer-events: none;
+    z-index: -1;
 }
 
 .container {
     max-width: 1200px;
     margin: 0 auto;
     padding: 20px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 header {
     text-align: center;
     margin-bottom: 30px;
+    position: relative;
 }
 
 h1 {
-    color: #3498db;
-    font-size: 2.5rem;
+    color: #fff;
+    font-size: 3rem;
     font-weight: 700;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+    from {
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5), 0 0 20px #3498db;
+    }
+    to {
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5), 0 0 30px #3498db, 0 0 40px #3498db;
+    }
 }
 
 .controls {
@@ -40,20 +71,77 @@ h1 {
 .filter-container select,
 .filter-container input {
     padding: 10px;
-    border: 1px solid #ddd;
-    border-radius: 5px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 10px;
     font-size: 1rem;
     font-family: 'Roboto', sans-serif;
+    background: rgba(255, 255, 255, 0.2);
+    color: #333;
+    backdrop-filter: blur(5px);
+    transition: all 0.3s ease;
+}
+
+.search-container input:focus,
+.filter-container select:focus,
+.filter-container input:focus {
+    outline: none;
+    border-color: #3498db;
+    box-shadow: 0 0 10px rgba(52, 152, 219, 0.5);
+}
+
+.search-container {
+    display: flex;
+    gap: 10px;
+    align-items: center;
 }
 
 .search-container input {
-    width: 300px;
+    flex: 1;
+    min-width: 250px;
+}
+
+#clearSearchBtn {
+    background: linear-gradient(45deg, #95a5a6, #7f8c8d);
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(149, 165, 166, 0.3);
+}
+
+#clearSearchBtn:hover {
+    background: linear-gradient(45deg, #7f8c8d, #95a5a6);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(149, 165, 166, 0.4);
 }
 
 .filter-container {
     display: flex;
     gap: 15px;
     flex-wrap: wrap;
+    align-items: center;
+}
+
+
+
+#viewTasksBtn {
+    background-color: #3498db;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 500;
+    transition: background-color 0.3s ease;
+}
+
+#viewTasksBtn:hover {
+    background-color: #2980b9;
 }
 
 .add-task-container {
@@ -108,24 +196,33 @@ h1 {
 }
 
 .stat-card {
-    background-color: white;
+    background: rgba(255, 255, 255, 0.9);
     padding: 20px;
-    border-radius: 10px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
     text-align: center;
     min-width: 150px;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
 }
 
 .stat-number {
     display: block;
-    font-size: 2rem;
+    font-size: 2.5rem;
     font-weight: 700;
     color: #3498db;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
 }
 
 .stat-label {
-    font-size: 0.9rem;
+    font-size: 1rem;
     color: #666;
+    margin-top: 5px;
 }
 
 .tasks-container {
@@ -135,13 +232,19 @@ h1 {
 }
 
 .task-card {
-    background-color: white;
-    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 15px;
     padding: 20px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-    transition: transform 0.3s ease, opacity 0.3s ease;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    transition: all 0.3s ease;
     position: relative;
     border-left: 5px solid #3498db;
+    backdrop-filter: blur(10px);
+}
+
+.task-card:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
 }
 
 .task-card.high {
@@ -162,8 +265,18 @@ h1 {
 }
 
 .task-card.removing {
-    transform: translateX(-100%);
-    opacity: 0;
+    animation: slideOutFade 0.6s ease-in-out forwards;
+}
+
+@keyframes slideOutFade {
+    0% {
+        transform: translateX(0);
+        opacity: 1;
+    }
+    100% {
+        transform: translateX(-100%);
+        opacity: 0;
+    }
 }
 
 .task-header {
@@ -211,47 +324,58 @@ h1 {
 }
 
 .task-actions button {
-    background-color: #3498db;
+    background: linear-gradient(45deg, #3498db, #2980b9);
     color: white;
     border: none;
     padding: 8px 12px;
-    border-radius: 5px;
+    border-radius: 10px;
     cursor: pointer;
     font-size: 0.9rem;
-    transition: background-color 0.3s ease;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
 }
 
 .task-actions button:hover {
-    background-color: #2980b9;
+    background: linear-gradient(45deg, #2980b9, #3498db);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(52, 152, 219, 0.4);
 }
 
 .task-actions button.complete {
-    background-color: #27ae60;
+    background: linear-gradient(45deg, #27ae60, #229954);
+    box-shadow: 0 4px 15px rgba(39, 174, 96, 0.3);
 }
 
 .task-actions button.complete:hover {
-    background-color: #229954;
+    background: linear-gradient(45deg, #229954, #27ae60);
+    box-shadow: 0 6px 20px rgba(39, 174, 96, 0.4);
 }
 
 .task-actions button.delete {
-    background-color: #e74c3c;
+    background: linear-gradient(45deg, #e74c3c, #c0392b);
+    box-shadow: 0 4px 15px rgba(231, 76, 60, 0.3);
 }
 
 .task-actions button.delete:hover {
-    background-color: #c0392b;
+    background: linear-gradient(45deg, #c0392b, #e74c3c);
+    box-shadow: 0 6px 20px rgba(231, 76, 60, 0.4);
 }
 
 .task-card.adding {
-    animation: slideIn 0.5s ease-out;
+    animation: slideInBounce 0.6s ease-out;
 }
 
-@keyframes slideIn {
-    from {
-        transform: translateY(-20px);
+@keyframes slideInBounce {
+    0% {
+        transform: translateY(-30px) scale(0.8);
         opacity: 0;
     }
-    to {
-        transform: translateY(0);
+    50% {
+        transform: translateY(-10px) scale(1.05);
+        opacity: 0.8;
+    }
+    100% {
+        transform: translateY(0) scale(1);
         opacity: 1;
     }
 }
